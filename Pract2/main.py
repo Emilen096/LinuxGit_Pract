@@ -28,6 +28,17 @@ def add_new_student(name, grades_str):
     print(f" Студент {name} успешно добавлен с ID {new_id}!")
 
 
+def delete_student(student_id):
+    # Удаляет студента по ID
+    student = find_student_by_id(student_id)
+
+    if student:
+        students_db.remove(student)
+        print(f"Студент {student['name']} с ID {student_id} удален.")
+    else:
+        print("Студент не найден")
+
+
 def print_report():
     # Выводит красивый отчет по всем студентам
     print("\n--- ОТЧЕТ УСПЕВАЕМОСТИ ---")
@@ -42,7 +53,8 @@ def main():
         print("1. Показать отчет")
         print("2. Найти студента по ID")
         print("3. Добавить студента")
-        print("4. Выход")
+        print("4. Удалить студента по ID")
+        print("5. Выход")
 
         choice = input("Выберите действие: ")
 
@@ -60,6 +72,9 @@ def main():
             grades = input("Оценки через запятую (например: 4,5,3): ")
             add_new_student(name, grades)
         elif choice == "4":
+            sid = int(input("Введите ID студента для удаления: "))
+            delete_student(sid)
+        elif choice == "5":
             break
         else:
             print("Неверный пункт меню")
